@@ -1,0 +1,6 @@
+segment 3 19.1 MB
+
+--- stderr ---
+
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 7705.18it/s]
