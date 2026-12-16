@@ -1,0 +1,34 @@
+{
+ "n_runs": 20,
+ "per_p": {
+  "0.9": {
+   "n_stored": 6.0,
+   "frac_antipodal_mean": 0.0,
+   "frac_antipodal_min": 0.0,
+   "mean_max_abs_cos": 0.32456853773659883,
+   "random_baseline": 0.033833333333333326
+  },
+  "0.5": {
+   "n_stored": 10.0,
+   "frac_antipodal_mean": 1.0,
+   "frac_antipodal_min": 1.0,
+   "mean_max_abs_cos": 0.9999944283483364,
+   "random_baseline": 0.0636
+  },
+  "0.2": {
+   "n_stored": 14.6,
+   "frac_antipodal_mean": 0.02857142857142857,
+   "frac_antipodal_min": 0.0,
+   "mean_max_abs_cos": 0.7845619974476448,
+   "random_baseline": 0.095
+  },
+  "0.05": {
+   "n_stored": 20.0,
+   "frac_antipodal_mean": 0.0,
+   "frac_antipodal_min": 0.0,
+   "mean_max_abs_cos": 0.633210915324701,
+   "random_baseline": 0.11965
+  }
+ },
+ "verdict": "SUPPORTED"
+}

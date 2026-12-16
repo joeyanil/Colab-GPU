@@ -1,0 +1,12 @@
+data folder: /content/Colab-GPU/results/009_h2_antipodal/files
+  (Colab-GPU job output folder (returned through GitHub))
+torch 2.14.1+cu130 | cuda available: True | device used: cpu
+prereg e445ae50 verified
+
+H2 report (20 saved runs)
+p      stored  antipodal(mean/min)  random-baseline  mean max|cos|
+0.9    6.0     0.00 / 0.00          0.034            0.32  (exploratory)
+0.5    10.0    1.00 / 1.00          0.064            1.00
+0.2    14.6    0.03 / 0.00          0.095            0.78  (exploratory)
+0.05   20.0    0.00 / 0.00          0.120            0.63  (exploratory)
+verdict (decided on p=0.5 only): SUPPORTED
