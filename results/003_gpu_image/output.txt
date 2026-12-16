@@ -1,0 +1,3 @@
+device: cuda
+computed 1024x1024 x 200 iterations in 623.4 ms
+saved /content/Colab-GPU/results/003_gpu_image/files/julia.png 452789 bytes
