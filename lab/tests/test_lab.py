@@ -114,3 +114,24 @@ def test_h1_end_to_end_tiny(tmp_path):
     # second call must be served from cache (resume after a disconnect)
     _, rows2 = h1.run(lab, seeds=2, steps=150, quiet=True)
     assert rows2 == rows
+
+
+def test_h2_analysis_known_geometry():
+    from experiments import h2
+    W = np.zeros((5, 20))
+    for k in range(5):                      # 5 perfect antipodal pairs
+        W[k, 2 * k], W[k, 2 * k + 1] = 1, -1
+    r = h2.analyse_W(W)
+    assert r["n_stored"] == 10 and r["frac_antipodal"] == 1.0
+    Wo = np.zeros((5, 20)); Wo[:, :5] = np.eye(5)   # orthogonal, no pairs
+    assert h2.analyse_W(Wo)["frac_antipodal"] == 0.0
+    assert h2.random_baseline(10, trials=200) < 0.15  # chance level is small (~0.07)
+
+
+def test_h2_prereg_gate(tmp_path):
+    from experiments import h2
+    from labcore.core import check_prereg_file, write_prereg_file
+    with pytest.raises(SystemExit):
+        check_prereg_file(str(tmp_path), h2.PREREG)
+    write_prereg_file(str(tmp_path), h2.PREREG)
+    assert check_prereg_file(str(tmp_path), h2.PREREG)

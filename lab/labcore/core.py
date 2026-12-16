@@ -100,3 +100,27 @@ class Lab:
             json.dump(obj, f, default=str, indent=1)
         os.replace(tmp, path)
         return path
+
+
+# ---- generic pre-registration files (used by H2 and later experiments) --------
+def prereg_hash_of(prereg):
+    return hashlib.md5(json.dumps(prereg, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def write_prereg_file(directory, prereg):
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, prereg["id"] + ".json")
+    if os.path.exists(path):
+        return path, False                      # never overwrite a registered plan
+    with open(path, "w") as f:
+        json.dump({**prereg, "hash": prereg_hash_of(prereg)}, f, indent=1)
+    return path, True
+
+
+def check_prereg_file(directory, prereg):
+    path = os.path.join(directory, prereg["id"] + ".json")
+    if not os.path.exists(path):
+        raise SystemExit(f"No pre-registration for {prereg['id']}. Register first: python run.py prereg")
+    if json.load(open(path)).get("hash") != prereg_hash_of(prereg):
+        raise SystemExit(f"{prereg['id']}: code differs from the registered plan. Do not edit after registering.")
+    return prereg_hash_of(prereg)
