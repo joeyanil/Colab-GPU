@@ -1,0 +1,10 @@
+{
+  "job": "018_home_seg0",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-16T21:20:52Z",
+  "finished": "2026-12-16T21:21:31Z",
+  "seconds": 40.0,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}
