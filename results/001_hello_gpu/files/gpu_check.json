@@ -1,0 +1,10 @@
+{
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "device": "Tesla T4",
+  "vram_gb": 15.6,
+  "gpu_matmul_4096_ms": 39.09,
+  "cpu_matmul_2048_ms": 144.77,
+  "ffmpeg": "/usr/bin/ffmpeg",
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+}
