@@ -5,3 +5,4 @@
 - 2026-12-16: Researched automatic Colab start (`docs/AUTOMATION.md`) and T4 video limits (`docs/VIDEO_NOTES.md`).
 - 2026-12-16: Turned the repo into a reusable project: `CLAUDE.md`, `docs/`, `tools/bridge.py`, `notebooks/claude_integration.ipynb`.
 - 2026-12-16: `tools/bridge.py` verified with job 006 (status ALIVE; run submitted, picked up, and returned output plus a file; the job itself ran 2.4 s; total time not measured).
+- 2026-12-16: Researched starting Colab from a GitHub Action (see docs/AUTOMATION.md follow-up). Not built.

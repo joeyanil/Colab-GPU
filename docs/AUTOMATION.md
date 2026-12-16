@@ -28,3 +28,20 @@ Stay on **A** while it is free and reliable. Try **B** only if the user wants it
 - Official CLI: https://github.com/googlecolab/google-colab-cli (the docs pages for plans/GPUs could not be loaded during this research)
 - Community headless runbook: https://github.com/Zer0Echo/google-colab-cli-skill
 - Colab Enterprise scheduling: https://docs.cloud.google.com/colab/docs/schedule-notebook-run
+
+## Follow-up: starting Colab from a GitHub Action (researched 2026-12-16)
+Idea: a workflow runs the official Colab CLI, allocates a T4, and starts the worker, so nobody opens the notebook.
+
+What the sources say:
+- The official CLI has `colab new --gpu T4` (allocate a persistent runtime), then `colab exec -s NAME -f FILE` (run a script on it), `colab run` (one-shot), `colab stop`. It supports Linux and macOS only (not Windows). Auth option `--auth {oauth2,adc}`, default `adc`. Tokens and sessions are stored under `~/.config/colab-cli/`.
+- **Nothing I read documents CI or GitHub Actions auth.** A community guide describes a one-time browser approval whose refresh token is cached in a file; reusing that file on a runner (as a GitHub secret) would be something to work out and test.
+- The CLI does not open the "Claude integration" notebook. It starts a runtime and runs code on it, so the worker would be launched from a script, not from the notebook cell. Colab Secrets (`userdata`) are a notebook-UI feature, so the token would have to be passed another way, e.g. from a GitHub Actions secret.
+- `colab exec` runs in the foreground with a timeout. Starting the worker detached may leave the kernel idle and the VM can be reclaimed early (community warning), so the Action might have to stay running as a keep-alive, which uses runner minutes (GitHub-hosted jobs have a maximum run time).
+- Community guide: sessions burn compute units until `colab stop`; the terms are said to forbid running a standing service; `colab stop` returning 0 does not prove release (check `colab sessions`); 503/400 errors from allocation are ambiguous.
+- Colab FAQ risk (see above): free runtimes can be terminated for SSH-style remote control or for bypassing the notebook UI.
+
+Design if built (not built, untested): a workflow triggered by pushes to `jobs/**` checks `status/worker.json`; if no live worker, it starts Colab through the CLI; `concurrency` setting prevents duplicate runtimes; a final step stops the runtime.
+
+Needs from the user: a one-time Google login of the CLI on a Linux or macOS shell (the Claude sandbox cannot do it: Google hosts are blocked); GitHub secrets for the credentials and the token; the token needs the **Workflows** permission for Claude to push workflow files (the current token has Contents only).
+
+Sources: https://github.com/googlecolab/google-colab-cli , https://github.com/grapeot/colab-skill , https://github.com/Zer0Echo/google-colab-cli-skill
