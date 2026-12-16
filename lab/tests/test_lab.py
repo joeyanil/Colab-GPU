@@ -135,3 +135,27 @@ def test_h2_prereg_gate(tmp_path):
         check_prereg_file(str(tmp_path), h2.PREREG)
     write_prereg_file(str(tmp_path), h2.PREREG)
     assert check_prereg_file(str(tmp_path), h2.PREREG)
+
+
+def test_h3_scores_known_cases():
+    from experiments import h3
+    W = np.eye(5)[:, :4]                                  # 4 orthogonal true directions
+    assert h3.score_dirs(W, np.eye(5)) == 1.0             # atoms == truth -> perfect
+    assert h3.score_dirs(W, -np.eye(5), signed=True) == 0.0 or h3.score_dirs(W, -np.eye(5), signed=True) <= 0
+    assert h3.score_dirs(W, -np.eye(5), signed=False) == 1.0
+    x = np.random.default_rng(0).random((500, 3))
+    assert h3.score_acts(x, x) > 0.99                     # latents == true values -> perfect
+    assert h3.verdict_a(0.95, 0.7) == "SUPPORTED" and h3.verdict_a(0.7, 0.7) == "FALSIFIED"
+    assert h3.verdict_b(0.6, 0.95) == "SUPPORTED" and h3.verdict_b(0.93, 0.95) == "FALSIFIED"
+
+
+def test_h3_sae_smoke_and_learns_easy_case():
+    import torch
+    from experiments import h3
+    toy.set_seed(0)
+    W = np.eye(5)                                          # no superposition: SAE should find the 5 axes
+    x = toy.make_batch(20000, 5, 0.1)
+    h = x @ torch.tensor(W, dtype=torch.float32).T
+    dec, z, mse, l0 = h3.sae_train(h, 10, 1e-2, seed=0, steps=5000)
+    assert dec.shape == (5, 10) and np.isfinite(mse)
+    assert h3.score_dirs(W, dec, signed=True) > 0.95

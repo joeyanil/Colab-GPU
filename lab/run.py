@@ -14,7 +14,7 @@ PREREG_DIR = os.path.join(HERE, "prereg")
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["selftest", "prereg", "h1", "h2", "status"])
+    ap.add_argument("cmd", choices=["selftest", "prereg", "h1", "h2", "h3", "status"])
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--steps", type=int, default=4000)
     ap.add_argument("--device", default="cpu")
@@ -24,7 +24,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     import torch
-    from experiments import h1, h2
+    from experiments import h1, h2, h3
     from labcore.core import check_prereg_file, write_prereg_file
     lab = Lab(a.root)
     print(f"data folder: {lab.root}\n  ({lab.where})")
@@ -38,11 +38,20 @@ def main(argv=None):
     elif a.cmd == "prereg":
         path, new = h1.write_prereg(PREREG_DIR)
         print(("registered: " if new else "already registered (kept original): ") + path)
-        path, new = write_prereg_file(PREREG_DIR, h2.PREREG)
-        print(("registered: " if new else "already registered (kept original): ") + path)
+        for mod in (h2, h3):
+            path, new = write_prereg_file(PREREG_DIR, mod.PREREG)
+            print(("registered: " if new else "already registered (kept original): ") + path)
     elif a.cmd == "status":
         for rec in lab.read_log()[-10:]:
             print(rec)
+    elif a.cmd == "h3":
+        print(f"prereg {check_prereg_file(PREREG_DIR, h3.PREREG)} verified")
+        t0 = time.time()
+        summary = h3.run(lab, a.runs_dir)
+        text = h3.report(summary)
+        with open(lab.path("notes", "h3_report.txt"), "w") as f:
+            f.write(text + "\n")
+        print("\n" + text + f"\n\nfinished in {time.time() - t0:.0f}s")
     elif a.cmd == "h2":
         print(f"prereg {check_prereg_file(PREREG_DIR, h2.PREREG)} verified")
         summary = h2.run(lab, a.runs_dir)
