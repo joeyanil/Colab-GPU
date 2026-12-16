@@ -1,0 +1,10 @@
+{
+  "job": "012_moon_fetch2",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-16T20:49:59Z",
+  "finished": "2026-12-16T20:50:01Z",
+  "seconds": 1.6,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}
