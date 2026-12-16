@@ -1,0 +1,10 @@
+{
+  "job": "010_h3_sae_recovery",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-16T20:24:13Z",
+  "finished": "2026-12-16T20:33:06Z",
+  "seconds": 533.7,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}

@@ -1,0 +1,9 @@
+H3 report: SAE recovery of true feature directions (mean best cosine, stored features)
+p      stored  SAE(best)  neurons  PCA   rand20  | SAE by L1 (dir) | L0
+0.5    10.0    0.87       0.78     0.73  0.79   | 0.87 0.87 0.85 0.85 | 8.1 7.3 6.9 7.2
+0.2    14.3    0.86       0.76     0.76  0.84   | 0.86 0.85 0.82 0.82 | 8.5 7.6 6.9 6.3
+0.05   20.0    0.78       0.73     0.71  0.83   | 0.78 0.76 0.77 0.78 | 4.9 4.3 3.9 3.6
+L1 values in order: [0.001, 0.003, 0.01, 0.03]
+positive control (no superposition): 1.00 (must be >= 0.95)
+H3a (SAE >=0.9 and >=0.1 over best baseline at p=0.05): FALSIFIED
+H3b (score at p=0.5 >= 0.15 lower than at p=0.05): FALSIFIED
