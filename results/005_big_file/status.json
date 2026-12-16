@@ -1,0 +1,12 @@
+{
+  "job": "005_big_file",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-16T00:28:35Z",
+  "finished": "2026-12-16T00:28:35Z",
+  "seconds": 0.2,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": [
+    "/content/outputs_big/005_big_file/big_30mb.bin"
+  ]
+}
