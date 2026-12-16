@@ -1,0 +1,14 @@
+frame 0
+frame 60
+frame 120
+frame 180
+frame 240
+frame 300
+frame 360
+frame 420
+size MB 21.5
+
+--- stderr ---
+
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 3902.75it/s]
