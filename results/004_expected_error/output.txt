@@ -1,0 +1,7 @@
+about to fail on purpose
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/content/Colab-GPU/jobs/004_expected_error.py", line 3, in <module>
+    raise ValueError("intentional test error - this job is supposed to fail")
+ValueError: intentional test error - this job is supposed to fail
