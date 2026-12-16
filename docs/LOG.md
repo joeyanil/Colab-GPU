@@ -1,0 +1,7 @@
+# Log (newest last)
+
+- 2026-12-16: Repo created. `worker.py` and test job `001_hello_gpu` pushed; first run confirmed T4, torch CUDA, ffmpeg.
+- 2026-12-16: Four more test jobs (002-005): latency, GPU image, deliberate error, big file. All behaved as designed. Round trips 5.6-13.8 s.
+- 2026-12-16: Researched automatic Colab start (`docs/AUTOMATION.md`) and T4 video limits (`docs/VIDEO_NOTES.md`).
+- 2026-12-16: Turned the repo into a reusable project: `CLAUDE.md`, `docs/`, `tools/bridge.py`, `notebooks/claude_integration.ipynb`.
+- 2026-12-16: `tools/bridge.py` verified with job 006 (status ALIVE, run returned output and a file in about 15 s).
