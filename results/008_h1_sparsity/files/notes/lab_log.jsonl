@@ -1,0 +1,2 @@
+{"t": "2026-12-16 20:15:52", "kind": "session", "cmd": "h1", "torch": "2.14.1+cu130", "device": "cpu", "seeds": 5, "steps": 4000}
+{"t": "2026-12-16 20:18:02", "kind": "verdict", "id": "H1", "verdict": "SUPPORTED", "by_threshold": {"0.3": "INCONCLUSIVE", "0.5": "SUPPORTED", "0.7": "SUPPORTED"}, "threshold_sensitive": true}

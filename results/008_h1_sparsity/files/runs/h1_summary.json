@@ -1,0 +1,64 @@
+{
+ "prereg_hash": "143bfacf",
+ "seeds": 5,
+ "steps": 4000,
+ "per_p": {
+  "0.9": {
+   "loss": 1.4595027923583985,
+   "ref_loss": 1.4624999999999997,
+   "ratio": 0.9979506272536061,
+   "sumD": 4.999793022139963,
+   "reps_0.3_mean": 9.6,
+   "reps_0.3_std": 1.0198039027185568,
+   "reps_0.5_mean": 6.0,
+   "reps_0.5_std": 0.0,
+   "reps_0.7_mean": 6.0,
+   "reps_0.7_std": 0.0
+  },
+  "0.5": {
+   "loss": 1.4229214191436768,
+   "ref_loss": 1.5624999999999998,
+   "ratio": 0.9106697082519533,
+   "sumD": 4.999997519594169,
+   "reps_0.3_mean": 10.0,
+   "reps_0.3_std": 0.0,
+   "reps_0.5_mean": 10.0,
+   "reps_0.5_std": 0.0,
+   "reps_0.7_mean": 10.0,
+   "reps_0.7_std": 0.0
+  },
+  "0.2": {
+   "loss": 0.6271392226219177,
+   "ref_loss": 0.85,
+   "ratio": 0.7378108501434326,
+   "sumD": 4.996214099462721,
+   "reps_0.3_mean": 14.6,
+   "reps_0.3_std": 0.48989794855663565,
+   "reps_0.5_mean": 14.6,
+   "reps_0.5_std": 0.48989794855663565,
+   "reps_0.7_mean": 14.6,
+   "reps_0.7_std": 0.48989794855663565
+  },
+  "0.05": {
+   "loss": 0.09411106705665588,
+   "ref_loss": 0.24062499999999998,
+   "ratio": 0.39111092802766084,
+   "sumD": 4.99590835178656,
+   "reps_0.3_mean": 20.0,
+   "reps_0.3_std": 0.0,
+   "reps_0.5_mean": 20.0,
+   "reps_0.5_std": 0.0,
+   "reps_0.7_mean": 20.0,
+   "reps_0.7_std": 0.0
+  }
+ },
+ "verdict": "SUPPORTED",
+ "verdict_by_threshold": {
+  "0.3": "INCONCLUSIVE",
+  "0.5": "SUPPORTED",
+  "0.7": "SUPPORTED"
+ },
+ "threshold_sensitive": true,
+ "monotonic_non_decreasing_with_sparsity": true,
+ "secondary_loss_check": true
+}

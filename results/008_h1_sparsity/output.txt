@@ -1,0 +1,41 @@
+data folder: /content/Colab-GPU/results/008_h1_sparsity/files
+  (Colab-GPU job output folder (returned through GitHub))
+torch 2.14.1+cu130 | cuda available: True | device used: cpu
+selftest OK (tiny training run, loss 1.516)
+data folder: /content/Colab-GPU/results/008_h1_sparsity/files
+  (Colab-GPU job output folder (returned through GitHub))
+torch 2.14.1+cu130 | cuda available: True | device used: cpu
+prereg 143bfacf verified
+  p=0.9   seed=0 loss=1.4576 reps@0.5=6 
+  p=0.9   seed=1 loss=1.4601 reps@0.5=6 
+  p=0.9   seed=2 loss=1.4585 reps@0.5=6 
+  p=0.9   seed=3 loss=1.4607 reps@0.5=6 
+  p=0.9   seed=4 loss=1.4606 reps@0.5=6 
+  p=0.5   seed=0 loss=1.4219 reps@0.5=10 
+  p=0.5   seed=1 loss=1.4260 reps@0.5=10 
+  p=0.5   seed=2 loss=1.4226 reps@0.5=10 
+  p=0.5   seed=3 loss=1.4215 reps@0.5=10 
+  p=0.5   seed=4 loss=1.4225 reps@0.5=10 
+  p=0.2   seed=0 loss=0.6269 reps@0.5=14 
+  p=0.2   seed=1 loss=0.6257 reps@0.5=14 
+  p=0.2   seed=2 loss=0.6284 reps@0.5=15 
+  p=0.2   seed=3 loss=0.6292 reps@0.5=15 
+  p=0.2   seed=4 loss=0.6256 reps@0.5=15 
+  p=0.05  seed=0 loss=0.0932 reps@0.5=20 
+  p=0.05  seed=1 loss=0.0947 reps@0.5=20 
+  p=0.05  seed=2 loss=0.0945 reps@0.5=20 
+  p=0.05  seed=3 loss=0.0940 reps@0.5=20 
+  p=0.05  seed=4 loss=0.0942 reps@0.5=20 
+
+H1 report  (prereg 143bfacf, 5 seeds, 4000 steps)
+p      reps@.3    reps@.5    reps@.7    loss    ref     loss/ref  sumD
+0.9    9.6±1.0    6.0±0.0    6.0±0.0    1.460  1.462  1.00      5.00
+0.5    10.0±0.0   10.0±0.0   10.0±0.0   1.423  1.562  0.91      5.00
+0.2    14.6±0.5   14.6±0.5   14.6±0.5   0.627  0.850  0.74      5.00
+0.05   20.0±0.0   20.0±0.0   20.0±0.0   0.094  0.241  0.39      5.00
+verdict (thr 0.5): SUPPORTED
+verdict by threshold: {'0.3': 'INCONCLUSIVE', '0.5': 'SUPPORTED', '0.7': 'SUPPORTED'}  sensitive=True
+monotonic with sparsity: True
+secondary (loss<0.9*ref at p=0.05): True
+
+finished in 131s

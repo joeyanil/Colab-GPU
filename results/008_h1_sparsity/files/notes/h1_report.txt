@@ -1,0 +1,10 @@
+H1 report  (prereg 143bfacf, 5 seeds, 4000 steps)
+p      reps@.3    reps@.5    reps@.7    loss    ref     loss/ref  sumD
+0.9    9.6±1.0    6.0±0.0    6.0±0.0    1.460  1.462  1.00      5.00
+0.5    10.0±0.0   10.0±0.0   10.0±0.0   1.423  1.562  0.91      5.00
+0.2    14.6±0.5   14.6±0.5   14.6±0.5   0.627  0.850  0.74      5.00
+0.05   20.0±0.0   20.0±0.0   20.0±0.0   0.094  0.241  0.39      5.00
+verdict (thr 0.5): SUPPORTED
+verdict by threshold: {'0.3': 'INCONCLUSIVE', '0.5': 'SUPPORTED', '0.7': 'SUPPORTED'}  sensitive=True
+monotonic with sparsity: True
+secondary (loss<0.9*ref at p=0.05): True

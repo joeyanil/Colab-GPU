@@ -1,0 +1,10 @@
+{
+  "job": "008_h1_sparsity",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-16T20:15:40Z",
+  "finished": "2026-12-16T20:18:05Z",
+  "seconds": 144.4,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}
