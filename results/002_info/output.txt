@@ -1,0 +1,8 @@
+{
+  "epoch": 1797380907.6023371,
+  "python": "3.13.18",
+  "cpus": 2,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "ram_total_gb": 13.3,
+  "disk_free_gb": 120.8
+}
