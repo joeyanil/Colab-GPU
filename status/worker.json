@@ -1,5 +1,5 @@
 {
   "state": "online",
-  "time": "2026-12-17T14:41:01Z",
-  "gpu": "nvidia-smi unavailable: [Errno 2] No such file or directory: 'nvidia-smi'"
+  "time": "2026-12-17T14:51:45Z",
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07"
 }
