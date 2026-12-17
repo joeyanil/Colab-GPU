@@ -1,0 +1,26 @@
+Time: 00:10.27 (Saving: 00:00.02)
+
+Fra:1 Mem:281.32M (Peak 421.04M) | Time:00:10.76 | Mem:533.89M, Peak:533.89M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/027_tibi_sheet_a/files/thinking.png'
+Time: 00:10.96 (Saving: 00:00.01)
+
+Fra:1 Mem:281.35M (Peak 428.00M) | Time:00:11.34 | Mem:533.32M, Peak:533.32M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/027_tibi_sheet_a/files/writing.png'
+Time: 00:11.53 (Saving: 00:00.01)
+
+Fra:1 Mem:281.60M (Peak 422.69M) | Time:00:10.67 | Mem:533.35M, Peak:533.35M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/027_tibi_sheet_a/files/checking.png'
+Time: 00:10.89 (Saving: 00:00.02)
+
+Fra:1 Mem:279.84M (Peak 420.76M) | Time:00:09.91 | Mem:532.46M, Peak:532.46M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/027_tibi_sheet_a/files/done.png'
+Time: 00:10.10 (Saving: 00:00.01)
+
+Fra:1 Mem:280.75M (Peak 421.02M) | Time:00:11.63 | Mem:533.26M, Peak:533.26M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/027_tibi_sheet_a/files/error.png'
+Time: 00:11.83 (Saving: 00:00.01)
+
+ALLDONE
+
+Blender quit
+seconds 86.0 files 7
