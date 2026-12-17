@@ -1,0 +1,10 @@
+default renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+default 10 frames 4K: 61 s
+default GPU busy avg/max %: 0 0
+angle-egl renderer: ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2)
+angle-egl 10 frames 4K: 156 s
+angle-egl GPU busy avg/max %: 0 0
+vulkan renderer: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+vulkan 10 frames 4K: 63 s
+vulkan GPU busy avg/max %: 0 0
+1440p render failed
