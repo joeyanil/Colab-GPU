@@ -1,0 +1,26 @@
+Time: 00:08.47 (Saving: 00:00.02)
+
+Fra:1 Mem:248.83M (Peak 375.70M) | Time:00:06.98 | Mem:501.77M, Peak:501.77M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/030_tibi_loop_a/files/thinking_025.png'
+Time: 00:07.17 (Saving: 00:00.01)
+
+Fra:1 Mem:248.83M (Peak 369.53M) | Time:00:08.37 | Mem:501.80M, Peak:501.80M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/030_tibi_loop_a/files/thinking_026.png'
+Time: 00:08.59 (Saving: 00:00.02)
+
+Fra:1 Mem:248.83M (Peak 375.70M) | Time:00:06.54 | Mem:501.83M, Peak:501.83M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/030_tibi_loop_a/files/thinking_027.png'
+Time: 00:06.73 (Saving: 00:00.01)
+
+Fra:1 Mem:248.83M (Peak 369.53M) | Time:00:08.42 | Mem:501.82M, Peak:501.82M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/030_tibi_loop_a/files/thinking_028.png'
+Time: 00:08.66 (Saving: 00:00.02)
+
+Fra:1 Mem:248.83M (Peak 369.53M) | Time:00:06.68 | Mem:501.84M, Peak:501.84M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/030_tibi_loop_a/files/thinking_029.png'
+Time: 00:06.87 (Saving: 00:00.01)
+
+ALLDONE
+
+Blender quit
+seconds 783.6 files 90
