@@ -1,0 +1,11 @@
+Blender 4.5.18 LTS (hash 4b433dc91dcc built 2026-12-15 01:32:49)
+
+Blender quit
+Traceback (most recent call last):
+  File "/content/tibi_scene.py", line 125, in <module>
+    add_fur(body, M_FUR, 9000, 0.13, 1, mask="furmask", child=24)
+  File "/content/tibi_scene.py", line 85, in add_fur
+    s.child_nbr = 4
+    ^^^^^^^^^^^
+AttributeError: 'ParticleSettings' object has no attribute 'child_nbr'
+[]
