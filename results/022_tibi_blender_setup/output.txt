@@ -1,0 +1,56 @@
+$ nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
+name, memory.used [MiB], memory.total [MiB]
+Tesla T4, 0 MiB, 15360 MiB
+
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G  406M  113G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           7           0           3          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
+
+/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+
+
+stderr: W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+download url: https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz
+$ wget -q -O /content/blender_dl.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz && ls -la /content/blender_dl.tar.xz
+-rw-r--r-- 1 root root 377791068 Dec 15 08:50 /content/blender_dl.tar.xz
+
+$ tar -xf /content/blender_dl.tar.xz -C /content/blender_app && rm -f /content/blender_dl.tar.xz
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 43.8 s
+$ /content/blender_app/blender-4.5.18-linux-x64/blender -b --factory-startup -P /content/probe_blender.py 2>&1 | tail -30
+m:8.52M (Peak 35.81M) | Time:00:03.02 | Mem:0.03M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.03M, Peak:0.13M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.13M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.13M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.13M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.13M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.13M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.14M, Peak:0.14M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.06M, Peak:0.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:8.55M (Peak 35.81M) | Time:00:03.02 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:8.56M (Peak 35.81M) | Time:00:03.02 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:12.56M (Peak 35.81M) | Time:00:03.03 | Mem:352.15M, Peak:352.15M | Scene, ViewLayer | Sample 0/64
+Fra:1 Mem:23.25M (Peak 35.81M) | Time:00:03.03 | Remaining:00:00.24 | Mem:362.83M, Peak:362.83M | Scene, ViewLayer | Sample 1/64
+Fra:1 Mem:27.76M (Peak 35.81M) | Time:00:05.85 | Mem:362.84M, Peak:362.84M | Scene, ViewLayer | Sample 64/64
+Fra:1 Mem:27.76M (Peak 35.81M) | Time:00:05.85 | Mem:362.84M, Peak:362.84M | Scene, ViewLayer | Finished
+Saved: '/content/Colab-GPU/results/022_tibi_blender_setup/files/probe.png'
+Time: 00:06.16 (Saving: 00:00.14)
+
+BLENDER 4.5.18 LTS
+OPTIX [('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True)]
+PROBE RENDER seconds 6.17
+
+Blender quit
+
+total seconds 50.7
