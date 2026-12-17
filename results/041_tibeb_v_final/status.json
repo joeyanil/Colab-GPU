@@ -1,0 +1,10 @@
+{
+  "job": "041_tibeb_v_final",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-17T03:23:40Z",
+  "finished": "2026-12-17T03:24:32Z",
+  "seconds": 51.6,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}

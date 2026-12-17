@@ -1,0 +1,6 @@
+encoder: GPU nvenc
+0.0-6.6  This is Tibeb. Practice questions made from your own teacher's notes. Add your
+6.6-13.5  name, grade, and section. You're in. Teachers upload a lesson, a PDF, word, slides, or
+13.5-20.1  text. AI writes the questions. The teacher checks them. Students open a topic and
+20.1-28.7  start. Pick an answer. Check it. Got it wrong? See why? It comes back later. Round
+28.7-38.1  by round, your meter climbs. And teachers see who needs help. Tibeb. Learn it all.
