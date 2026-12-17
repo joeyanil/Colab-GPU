@@ -1,0 +1,7 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/content/Colab-GPU/jobs/031_tibi_loop_b.py", line 2, in <module>
+    BL = open("/content/blender_path.txt").read().strip()
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/content/blender_path.txt'
