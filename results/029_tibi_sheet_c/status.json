@@ -1,0 +1,10 @@
+{
+  "job": "029_tibi_sheet_c",
+  "state": "ok",
+  "exit_code": 0,
+  "started": "2026-12-17T00:36:32Z",
+  "finished": "2026-12-17T00:36:55Z",
+  "seconds": 22.7,
+  "gpu": "Tesla T4, 15360 MiB, 580.82.07",
+  "large_files_left_on_colab": []
+}
