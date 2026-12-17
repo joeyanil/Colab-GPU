@@ -1,0 +1,13 @@
+11%
+22%
+33%
+44%
+54%
+65%
+76%
+87%
+100%
+piece 2 frames 390-584: 255 s
+
+--- stderr ---
+Hardware accelerated encoding disabled - "crf" option is not supported with hardware acceleration
