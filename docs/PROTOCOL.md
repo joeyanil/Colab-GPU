@@ -13,7 +13,9 @@ status/worker.json          state, time, gpu, worker_version, gpu_util_pct, vram
 status/next_job_number      only after `gc` (numbers continue)
 control/STOP                create to make the worker exit;  control/cancel/<job>  create to cancel a running job
 ```
-## Worker (worker.py, always fetched fresh from main by the notebook cell)
+## Worker (worker.py v2.1, always fetched fresh from main by the notebook cell)
+- One worker can serve several independent repos at once (env `MAILBOXES` = JSON list built by the cell); one job at a time, repos served in turn; while busy it keeps the other repos' heartbeat alive. `control/STOP` stops only that repo.
+- The notebook output is formatted for people: header, ▶ start, progress bar + newest log lines, ✔/✘ result, files sent back.
 - Every 2-5 s: `git ls-remote` (cheap); pulls only if the branch moved. Runs pending jobs one at a time, in name order.
 - At job start it pushes `status.json` state=running at once; every ~8 s (if something changed) it pushes progress.json, live.txt and worker.json; also pulls so cancels and new jobs are seen.
 - Progress: a stdout line `PROGRESS 42% text` or `from gpu_progress import progress`.
