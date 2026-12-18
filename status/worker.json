@@ -1,14 +1,14 @@
 {
   "state": "online",
-  "time": "2026-12-18T13:37:19Z",
+  "time": "2026-12-18T13:41:33Z",
   "gpu": "Tesla T4, 15360, 580.82.07",
   "worker_version": "2.1",
   "gpu_util_pct": "0",
-  "vram_used_mb": "3",
+  "vram_used_mb": "0",
   "vram_total_mb": "15360",
-  "temp_c": "70",
+  "temp_c": "75",
   "disk_free_gb": 119.6,
-  "current_job": "004_tibi_r_error",
+  "current_job": null,
   "queue": 0,
-  "jobs_done": 3
+  "jobs_done": 4
 }
