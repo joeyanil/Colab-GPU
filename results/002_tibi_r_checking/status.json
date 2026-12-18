@@ -1,0 +1,9 @@
+{
+  "job": "002_tibi_r_checking",
+  "project": null,
+  "started": "2026-12-18T13:28:08Z",
+  "timeout_s": 1800,
+  "state": "running",
+  "exit_code": null,
+  "seconds": 0
+}
