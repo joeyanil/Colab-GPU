@@ -1,0 +1,48 @@
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G   86M  113G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           8           0           3          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link
+
+
+stderr: W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+download url: https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz
+$ wget -q -O /content/blender_dl.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz && ls -la /content/blender_dl.tar.xz
+-rw-r--r-- 1 root root 377791068 Dec 15 08:50 /content/blender_dl.tar.xz
+
+$ tar -xf /content/blender_dl.tar.xz -C /content/blender_app && rm -f /content/blender_dl.tar.xz
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 39.8 s
+Time: 00:07.04 (Saving: 00:00.01)
+
+Fra:1 Mem:248.71M (Peak 370.71M) | Time:00:09.18 | Mem:501.21M, Peak:501.21M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/001_tibi_r_writing/files/writing_025.png'
+Time: 00:09.37 (Saving: 00:00.01)
+
+Fra:1 Mem:248.71M (Peak 376.88M) | Time:00:06.77 | Mem:501.26M, Peak:501.26M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/001_tibi_r_writing/files/writing_026.png'
+Time: 00:06.99 (Saving: 00:00.02)
+
+Fra:1 Mem:248.71M (Peak 371.77M) | Time:00:08.36 | Mem:501.25M, Peak:501.25M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/001_tibi_r_writing/files/writing_027.png'
+Time: 00:08.55 (Saving: 00:00.01)
+
+Fra:1 Mem:248.71M (Peak 376.88M) | Time:00:07.13 | Mem:501.23M, Peak:501.23M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/001_tibi_r_writing/files/writing_028.png'
+Time: 00:07.35 (Saving: 00:00.02)
+
+Fra:1 Mem:248.71M (Peak 376.88M) | Time:00:07.90 | Mem:501.16M, Peak:501.16M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/001_tibi_r_writing/files/writing_029.png'
+Time: 00:08.08 (Saving: 00:00.01)
+
+ALLDONE
+
+Blender quit
+seconds 261.6 files 30
