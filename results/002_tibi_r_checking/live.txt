@@ -1,0 +1,14 @@
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G  1.3G  112G   2% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           5           0           6          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
+stderr: W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+Blender already installed: /content/blender_app/blender-4.5.18-linux-x64/blender
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 4.5 s
