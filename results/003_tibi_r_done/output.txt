@@ -1,0 +1,40 @@
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G  1.3G  112G   2% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           5           0           6          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
+stderr: W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+Blender already installed: /content/blender_app/blender-4.5.18-linux-x64/blender
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 5.6 s
+Time: 00:07.92 (Saving: 00:00.02)
+
+Fra:1 Mem:247.15M (Peak 375.26M) | Time:00:06.86 | Mem:500.47M, Peak:500.47M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/003_tibi_r_done/files/done_025.png'
+Time: 00:07.06 (Saving: 00:00.01)
+
+Fra:1 Mem:247.15M (Peak 373.20M) | Time:00:07.70 | Mem:500.47M, Peak:500.47M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/003_tibi_r_done/files/done_026.png'
+Time: 00:07.91 (Saving: 00:00.02)
+
+Fra:1 Mem:247.15M (Peak 369.09M) | Time:00:06.95 | Mem:500.45M, Peak:500.45M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/003_tibi_r_done/files/done_027.png'
+Time: 00:07.15 (Saving: 00:00.01)
+
+Fra:1 Mem:247.15M (Peak 373.20M) | Time:00:07.83 | Mem:500.41M, Peak:500.41M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/003_tibi_r_done/files/done_028.png'
+Time: 00:08.06 (Saving: 00:00.02)
+
+Fra:1 Mem:247.15M (Peak 371.76M) | Time:00:06.78 | Mem:500.43M, Peak:500.43M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/003_tibi_r_done/files/done_029.png'
+Time: 00:06.97 (Saving: 00:00.01)
+
+ALLDONE
+
+Blender quit
+seconds 254.7 files 30
