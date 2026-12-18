@@ -1,6 +1,6 @@
 {
   "state": "online",
-  "time": "2026-12-18T13:22:49Z",
+  "time": "2026-12-18T13:23:00Z",
   "gpu": "Tesla T4, 15360, 580.82.07",
   "worker_version": "2.1",
   "gpu_util_pct": "0",
@@ -9,6 +9,6 @@
   "temp_c": "41",
   "disk_free_gb": 120.8,
   "current_job": "001_tibi_r_writing",
-  "queue": 0,
+  "queue": 3,
   "jobs_done": 0
 }
