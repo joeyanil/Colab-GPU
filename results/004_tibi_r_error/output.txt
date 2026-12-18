@@ -1,0 +1,40 @@
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G  1.3G  112G   2% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           5           0           6          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
+stderr: W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+Blender already installed: /content/blender_app/blender-4.5.18-linux-x64/blender
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 4.6 s
+Time: 00:06.63 (Saving: 00:00.01)
+
+Fra:1 Mem:248.02M (Peak 369.26M) | Time:00:08.27 | Mem:501.18M, Peak:501.18M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/004_tibi_r_error/files/error_025.png'
+Time: 00:08.50 (Saving: 00:00.02)
+
+Fra:1 Mem:248.02M (Peak 375.43M) | Time:00:06.54 | Mem:501.17M, Peak:501.17M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/004_tibi_r_error/files/error_026.png'
+Time: 00:06.74 (Saving: 00:00.01)
+
+Fra:1 Mem:248.02M (Peak 375.43M) | Time:00:08.35 | Mem:501.15M, Peak:501.15M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/004_tibi_r_error/files/error_027.png'
+Time: 00:08.58 (Saving: 00:00.02)
+
+Fra:1 Mem:248.02M (Peak 375.43M) | Time:00:06.36 | Mem:501.12M, Peak:501.12M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/004_tibi_r_error/files/error_028.png'
+Time: 00:06.56 (Saving: 00:00.01)
+
+Fra:1 Mem:248.02M (Peak 369.26M) | Time:00:08.24 | Mem:501.11M, Peak:501.11M | Scene, ViewLayer | Finished
+Saved: '/content/gpu-mailbox-Colab-GPU/results/004_tibi_r_error/files/error_029.png'
+Time: 00:08.46 (Saving: 00:00.02)
+
+ALLDONE
+
+Blender quit
+seconds 256.6 files 30
