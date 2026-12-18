@@ -1,49 +1,27 @@
-# Protocol: exact job and result format
+# Protocol v2 (2026-12-18): jobs and results on the `gpu-mailbox` branch
 
-## Files
+## Files (branch `gpu-mailbox`)
 ```
-jobs/NNN_name.py            written by Claude (tools/bridge.py numbers them)
-results/NNN_name/
-    status.json             written by the worker when the job ends; its existence means "done"
-    output.txt              stdout, plus "--- stderr ---" and stderr if any (last 200 KB)
-    files/                  whatever the job wrote to $JOB_OUT (small files only)
-status/worker.json          {"state": "online"|"stopped", "time": UTC, "gpu": "..."}
-control/STOP                create to make the worker exit (it deletes a stale STOP at start-up)
+jobs/NNN_name.py            job script (bridge.py numbers them)
+jobs/NNN_name.meta.json     {"project", "timeout", "submitted"}   timeout = seconds this job may run (max 10800, default 1800)
+results/NNN_name/status.json    state: running | ok | error | timeout | cancelled | worker_error  (+ exit_code, seconds, gpu, large_files_left_on_colab)
+results/NNN_name/progress.json  {"pct","msg","elapsed","updated"}  live while running
+results/NNN_name/live.txt       last ~120 log lines, live while running (removed at the end)
+results/NNN_name/output.txt     log tail (200 KB) when finished
+results/NNN_name/files/         whatever the job wrote to $JOB_OUT (files > 25 MB stay on Colab)
+status/worker.json          state, time, gpu, worker_version, gpu_util_pct, vram_used_mb, vram_total_mb, temp_c, disk_free_gb, current_job, queue, jobs_done
+status/next_job_number      only after `gc` (numbers continue)
+control/STOP                create to make the worker exit;  control/cancel/<job>  create to cancel a running job
 ```
-
-## Worker behavior (worker.py)
-1. On start: pulls, clears an old `control/STOP`, writes `status/worker.json` (online), pushes.
-2. Loop every `POLL_SECONDS` (default 10): `git pull --rebase --autostash`.
-   - `control/STOP` exists -> writes state `stopped`, pushes, exits.
-   - Any `jobs/*.py` without `results/<name>/status.json` is pending. Pending jobs run **one at a time, sorted by name**. Each finishes and is committed and pushed before the next starts.
-   - Every `HEARTBEAT_SECONDS` (default 600) it pushes a heartbeat commit that refreshes `status/worker.json`.
-3. Pushes retry up to 4 times with `pull --rebase` in between (you and the worker both push).
-4. Ctrl-C / stopping the cell writes state `stopped` (best effort).
-
-Environment (set before starting the cell): `POLL_SECONDS`, `HEARTBEAT_SECONDS`, `JOB_TIMEOUT` (seconds, default 1800).
-
+## Worker (worker.py, always fetched fresh from main by the notebook cell)
+- Every 2-5 s: `git ls-remote` (cheap); pulls only if the branch moved. Runs pending jobs one at a time, in name order.
+- At job start it pushes `status.json` state=running at once; every ~8 s (if something changed) it pushes progress.json, live.txt and worker.json; also pulls so cancels and new jobs are seen.
+- Progress: a stdout line `PROGRESS 42% text` or `from gpu_progress import progress`.
+- Heartbeat every 120 s. Pushes retry with pull --rebase. If the branch history was reset (`gc`), the worker resets to the remote by itself.
+- Env: `MAILBOX_DIR`, `MAILBOX_BRANCH`, `CODE_DIR` (set by the cell), `POLL_BUSY`, `POLL_IDLE`, `PROGRESS_PUSH`, `HEARTBEAT_SECONDS`, `JOB_TIMEOUT`, `MAX_TIMEOUT`.
 ## Job environment
-- Run as `python <job>.py` with the notebook's interpreter, cwd = repo root on Colab (`/content/Colab-GPU`).
-- `JOB_OUT` = directory for output files. `PYTHONUNBUFFERED=1`.
-- `GITHUB_TOKEN` is removed from the job's environment.
-- stdout and stderr are captured and returned only when the job ends (no live streaming). For long jobs, also write small progress files into `$JOB_OUT`; they only come back at the end too, so keep jobs short enough to finish, or split them.
-
-## status.json
-```json
-{"job": "003_gpu_image", "state": "ok", "exit_code": 0,
- "started": "UTC", "finished": "UTC", "seconds": 3.4,
- "gpu": "Tesla T4, 15360 MiB, 580.82.07",
- "large_files_left_on_colab": []}
-```
-`state` is one of: `ok` (exit 0), `error` (non-zero exit), `timeout` (killed after `JOB_TIMEOUT`), `worker_error` (worker could not launch it).
-
-## Big files
-Anything over 25 MB in `$JOB_OUT` is **moved** to `/content/outputs_big/<job>/` on Colab and listed in `large_files_left_on_colab`. It does not reach git. To get big outputs (videos) to the user, plan to save them to Google Drive (see `docs/VERIFIED.md`: untested) or have the user download them from Colab's file panel.
-
-## Re-running and cleanup
-- A job runs once. To run again, submit a new job (new number). Never delete a results folder to force a re-run.
-- The worker only reloads `worker.py` when the cell is restarted.
-- Colab's `/content` disappears with the session; the repo is the only persistent history.
-
-## Latency (measured)
-Push -> worker pickup 3-11 s (10 s polling), result visible to Claude 6-14 s after push for small jobs.
+`python job.py` with the notebook's interpreter; cwd = the mailbox clone; `JOB_OUT`, `JOB_NAME`, `CODE_DIR`, `PYTHONUNBUFFERED=1`; the worker folder is on PYTHONPATH (so `gpu_progress`, `gpu_checks` import); `GITHUB_TOKEN` is removed.
+## Big files, re-runs, cleanup
+Files over 25 MB are moved to `/content/outputs_big/<job>/` on Colab (not in git). A job runs once: submit a new job to re-run. After fetching what you need, `bridge.py gc --yes` squashes the branch history.
+## Latency
+Local stand-in test: new job picked up in about 1-2 s; progress visible every 3-8 s. Real Colab numbers: measure on first run and note in VERIFIED.md.

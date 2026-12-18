@@ -1,0 +1,2 @@
+# Archive
+`jobs/` and `results/` on `main` are the history of everything run before 2026-12-18 (001-046: hello/info tests, Tibeb 4K intro, lab H1-H3 experiments, moon/Home Earth/Tibi/Tibeb video jobs). Kept for reference and not touched by the new flow; new jobs and results live on the `gpu-mailbox` branch. The video work moved into the `shorts-studio` repo (finals, job scripts index, Tibi mascot sheets). `status/worker.json` here is stale (the live one is on the branch).

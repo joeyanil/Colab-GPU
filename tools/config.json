@@ -1,0 +1,2 @@
+{"mailbox_repo": "joeyanil/Colab-GPU", "branch": "gpu-mailbox",
+ "note": "Jobs and results live on the gpu-mailbox BRANCH of this repo (disposable). Code (worker.py, tools/, lab/) lives on main. jobs/ and results/ on main are the archive of experiments done before 2026-12-18."}

@@ -7,3 +7,4 @@
 - 2026-12-16: `tools/bridge.py` verified with job 006 (status ALIVE; run submitted, picked up, and returned output plus a file; the job itself ran 2.4 s; total time not measured).
 - 2026-12-16: Researched starting Colab from a GitHub Action (see docs/AUTOMATION.md follow-up). Not built.
 2026-12-16 H1 run on Colab via bridge (job 008_h1_sparsity): lab/ project added, prereg gate, results in lab/NOTES.md. Torch 2.14 + matplotlib work on the worker; 20 tiny trainings = 131 s.
+- 2026-12-18: Upgraded to protocol v2 like shorts-studio: code on main, jobs/results on the `gpu-mailbox` branch, worker fetched fresh by the cell, live progress, cancel, per-job timeout, gc, gpu_progress.py, gpu_checks.py. Old jobs/results kept as archive. Tested locally only.

@@ -26,3 +26,9 @@ All tests on 2026-12-16 using the real bridge. The connection was confirmed twic
 - Re-running the worker cell in the same session (the `git pull` branch of the cell)
 - Worker recovery after a Colab disconnect (expected: user re-runs the cell; pending jobs then run)
 - Opening the notebook through the `colab.research.google.com/github/...` link
+
+## Added 2026-12-18 (from jobs 022-041, run by other sessions)
+- Blender runs on the T4 (jobs 022-030: apt-get installs libs, Blender renders; 90-frame loop in 784 s). apt-get works (Ubuntu 24.04, Python 3.13).
+- Jobs of 4-14 minutes ran fine within the 30 min limit; a 1080p video was built from 6 jobs and a final join job.
+- Hugging Face downloads work inside jobs (Depth-Anything-V2-Small, Swin2SR x4). pip and Playwright+Chromium installs work.
+- NOT yet run on the real Colab: worker v2 (live progress, cancel, per-job timeout, gc). Tested with a local stand-in git server.

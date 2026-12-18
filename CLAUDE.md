@@ -1,94 +1,62 @@
 # CLAUDE.md - START HERE (any Claude session)
 
-The user (joeyanil) wants to use their **free Google Colab T4 GPU** through you.
-This repo is a **working, tested bridge** for that. Read this file, then work.
-Do **not** re-test anything listed in `docs/VERIFIED.md`; it was confirmed more than once.
+Joey (joeyanil) uses his **free Google Colab T4 GPU** through you. This repo is the working bridge (upgraded 2026-12-18, same design as his shorts-studio repo). It is for **general GPU tasks** (experiments, models, data, anything); videos are made in his separate `shorts-studio` repo.
+Do not re-test things listed in `docs/VERIFIED.md`. Do not try other ways to reach Colab (tunnels, other hosts): the sandbox allowlist is deliberate.
 
-## Trigger
-The user says something like "use my Colab GPU bridge" and shares this repo's link.
-Your first question is usually just: **"Is your Colab cell running?"**
-(Also ask for the GitHub token if they have not pasted one. See "Token" below.)
-
-## What this is
-Your sandbox cannot connect to Colab directly: its network blocks tunnel hosts
-(ngrok, trycloudflare, ...) and nothing can connect *into* it. GitHub is
-allowed, so GitHub is used as a **mailbox**:
-
+## How it works (one repo, GitHub is the mailbox)
 ```
-Claude sandbox --push job--> GitHub repo <--poll every 10 s-- Colab notebook "Claude integration" (T4 GPU)
-Claude sandbox <--pull results-- GitHub repo <--push results-- worker.py runs the job
+Claude sandbox --pushes job--> branch `gpu-mailbox` of THIS repo <--checks every 2-5 s-- Colab notebook (T4)
+Claude sandbox <--reads live progress + results-- same branch <--pushes them-- worker.py runs the job
 ```
+- **Code is on `main`** (`worker.py`, `tools/bridge.py`, `gpu_progress.py`, `gpu_checks.py`, `lab/`). The Colab cell fetches the newest worker from `main` every time it runs, so nothing is copied by hand.
+- **Jobs and results live on the branch `gpu-mailbox`** (disposable; created by `bridge.py init` the first time). `jobs/` and `results/` on `main` are only the archive of experiments done before 2026-12-18 (`docs/ARCHIVE.md`).
+- A job = one Python script. Round trip is a few seconds; while a job runs you see progress and the newest log lines every ~8 s.
 
-- You write Python scripts into `jobs/`.
-- `worker.py` (running in the user's Colab notebook) pulls the repo every 10 s, runs each new job once, and pushes `results/<job>/`.
-- Round trip is about 6-14 seconds. Only works while the user's Colab cell is running.
-
-Do not look for other ways to reach Colab (tunnels, other hosts). The sandbox allowlist is deliberate; do not probe it.
-
-## Token (needed to push jobs)
-- You need a GitHub **fine-grained token** with *Contents: Read and write* on this repo only. The user pastes it in chat.
-- If they have none: GitHub -> Settings -> Developer settings -> Fine-grained tokens -> this repo only -> Contents: Read and write.
-- Keep it in an **environment variable** only. Never write it into a file, the git remote URL, git config, a commit, or a job. Do not repeat it back to the user. `tools/bridge.py` passes it per command via `http.extraheader`.
-- Suggest the user revoke and recreate the token now and then, especially after pasting it in chat.
-
-## Start sequence (do exactly this)
+## Start (do exactly this)
 ```bash
-export GITHUB_TOKEN='<token the user pasted>'
+export GITHUB_TOKEN='<token Joey pasted>'        # env var only; never in a file, URL, git config, commit or job; do not repeat it back
 H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
-git -c http.extraheader="$H" clone https://github.com/joeyanil/Colab-GPU.git
-cd Colab-GPU
-python3 tools/bridge.py status      # exit 0 = worker alive, 3 = not confirmed
+git -c "http.extraheader=$H" clone -q --depth 1 --filter=blob:none --sparse https://github.com/joeyanil/Colab-GPU.git
+cd Colab-GPU && git sparse-checkout set tools docs lab        # skips the 160 MB results archive
+python3 tools/bridge.py status                   # creates the mailbox branch if missing; exit 0 alive, 3 not confirmed
 ```
-- If a git command fails with TLS or proxy errors, read `/root/.ccr/README.md` (the sandbox proxy notes). Never disable TLS verification.
-- If `status` says NOT CONFIRMED but the user says the cell is running, wait one minute and run `status` again, then ask them to re-run the cell (`docs/COLAB_SETUP.md`).
+If git shows TLS/proxy errors read `/root/.ccr/README.md`; never disable TLS verification. If `status` says NOT CONFIRMED, ask Joey: **"Please run the Colab notebook now."** (steps: `docs/COLAB_SETUP.md`). Nothing else is needed from him.
 
-## Working
-```bash
-python3 tools/bridge.py run my_script.py --name short_name   # submit + wait + print output
-python3 tools/bridge.py submit my_script.py                  # submit only
-python3 tools/bridge.py wait 007_short_name --timeout 900    # wait for a job
-python3 tools/bridge.py show 007_short_name                  # print a finished job again
-python3 tools/bridge.py stop                                 # ask the worker to exit
-```
-`bridge.py` numbers jobs automatically (`NNN_name.py`), commits only the job file, pushes, polls, and prints status, log and the file list. Exit codes: 0 ok, 1 job failed, 2 wait timed out, 3 worker not confirmed.
+## Work in three phases (Joey's rule: use the GPU once, in order)
+1. **In the chat, no GPU:** write and check everything that needs no GPU (code, data prep, small CPU tests). Whatever needs the GPU to be sure, collect into ONE checks script (`from gpu_checks import check, summary`).
+2. **Ask Joey ONCE to run the notebook, then run all the checks in that one session:** `python3 tools/bridge.py run checks.py --name checks --project NAME`. Fix failures in the chat and re-run only what failed. The notebook stays on; do not ask again.
+3. **Only when every check passes**, run the real job(s) in the same session.
+Never use the GPU for the real work before the checks pass, and never ask for the notebook while Phase 1 is unfinished. If something looks like it cannot work in the sandbox, run a tiny probe first (seconds, small output) before saying so.
 
-Loop: write script -> `run` -> read output -> fix -> `run` again as a new job.
-Scripts you want to look at (images, JSON) come back in `results/<job>/files/`; read or send them to the user.
+## Commands (`tools/bridge.py`; env MAILBOX_DIR defaults to /tmp/gpu-mailbox)
+| command | does |
+|---|---|
+| `status` | worker alive? GPU load, VRAM, disk, running job + progress, last jobs |
+| `run FILE --name N [--project P] [--timeout S]` | submit then watch live until done (timeout up to 10800 s, default 1800) |
+| `submit FILE` / `watch JOB` / `show JOB` | the parts of `run` |
+| `fetch JOB DEST` | copy the job's returned files |
+| `cancel JOB` / `stop` | stop a running job / ask the worker to exit |
+| `gc --yes` | squash the mailbox to one commit after you fetched what you need (only force-push we ever do, only on `gpu-mailbox`) |
+Exit codes: 0 ok, 1 job failed, 2 wait timed out, 3 worker not confirmed.
 
-## Job rules (details in `docs/PROTOCOL.md`)
-- A job is one Python script. It runs once, alone, in name order. cwd is the repo root on Colab.
-- Write outputs into `os.environ["JOB_OUT"]`. Print progress to stdout; it comes back as `output.txt` (last 200 KB).
-- Files over **25 MB stay on Colab** in `/content/outputs_big/<job>/` and are only listed in `status.json`. Small files come back via git.
-- Default timeout is **30 minutes** per job. For longer work, split it into resumable chunks that save progress to disk.
-- `GITHUB_TOKEN` is **not** visible to jobs. Colab has internet, so `pip install` and model downloads happen *on Colab* (not yet tested; see `docs/VERIFIED.md`).
-- Never rerun by deleting results. Submit a new job instead. Results are the history.
-- Keep the repo clean: no big files, no secrets, no caches.
+## Job rules (details `docs/PROTOCOL.md`)
+- cwd = the mailbox clone on Colab; `$JOB_OUT` = where to write outputs; `$JOB_NAME`; `$CODE_DIR` = code from main (e.g. `sys.path.insert(0, os.path.join(os.environ["CODE_DIR"], "lab"))`). The token is not visible to jobs.
+- Report progress: `from gpu_progress import progress; progress(42, "step 3/7")` or `print("PROGRESS 42% step 3/7")`.
+- Files over **25 MB stay on Colab** (`/content/outputs_big/<job>/`, listed in status.json): split them in the job if you need them back, or keep them in Colab.
+- Colab has internet: `pip install`, `apt-get`, Hugging Face downloads work inside jobs. `/content` is wiped when the session ends.
+- Never delete a result to re-run; submit a new job. Keep this repo free of big files and secrets.
 
-## Known facts about the Colab machine (verified 2026-12-16; may change per session)
-Tesla T4 15360 MiB, driver 580.82.07 (CUDA 13.0), Python 3.13.18, torch 2.14.1+cu130, ffmpeg 6.1.1, 2 CPUs, 13.3 GB RAM, ~120 GB free disk. Free-tier sessions end after idle time or at most 12 hours. `/content` is wiped when the session ends.
+## Machine (verified; see docs/VERIFIED.md)
+Tesla T4 15 GB, torch 2.14 CUDA, Python 3.13, Ubuntu 24.04, ffmpeg, 2 CPUs, ~13 GB RAM, ~120 GB disk. Free sessions end after idle time or at most ~12 h.
 
 ## When something goes wrong
-| Symptom | What to do |
+| Symptom | Do |
 |---|---|
-| `status` not confirmed | Ask the user to run the Colab cell. Steps are in `docs/COLAB_SETUP.md`. |
-| `wait` times out | Run `status`. A job may be long-running; read `docs/PROTOCOL.md`. If the worker is dead, the user must restart the cell. Pending jobs run automatically after restart. |
-| Job state `error` | Read the traceback in the output, fix the script, submit a new job. |
-| Job state `timeout` | Split the work into smaller chunks. |
-| Colab session ended | `/content` is gone (models, caches). The user restarts the cell; jobs must re-download what they need. |
-
-## Context about the user
-- Uses the Claude **mobile app on the free plan**: no custom connectors, no browser or computer control, no scheduled tasks. This bridge is how GPU work happens.
-- Plans to make **short videos (under a minute, anime style) for TikTok**. See `docs/VIDEO_NOTES.md` for what the free T4 can and cannot do.
-- Likes casual, friendly, short replies that read well on a phone. Lead with the answer.
-- Wants automation later (starting Colab without manual steps). Research is in `docs/AUTOMATION.md`.
+| status not confirmed | ask Joey to run the notebook; a job queued meanwhile runs automatically after |
+| run times out | `status`, then `watch JOB` again; the job may still be running |
+| state `error` | read the traceback, fix, submit a new job |
+| state `timeout` | split into resumable chunks or raise `--timeout` |
+| mailbox branch missing | `bridge.py init` creates it (Joey's notebook cell tells him to ask you) |
 
 ## Keeping this repo useful
-- If you verify something new (a model that works, a timing, a limit), add it to `docs/VERIFIED.md` and a dated line to `docs/LOG.md`.
-- If you change `worker.py` or the protocol, update `docs/PROTOCOL.md` and this file. The worker only picks up changes when the user restarts the cell.
-- Commit messages end with `Co-Authored-By: Claude <noreply@anthropic.com>`.
-- Keep this file short enough to read in one go; put detail in `docs/`.
-
-## Map
-- `README.md` human overview | `docs/COLAB_SETUP.md` steps for the user | `docs/PROTOCOL.md` exact job/result format
-- `docs/VERIFIED.md` what is confirmed vs untested | `docs/VIDEO_NOTES.md` video plan | `docs/AUTOMATION.md` auto-start research | `docs/LOG.md` history
-- `worker.py` runs in Colab | `tools/bridge.py` your helper | `notebooks/claude_integration.ipynb` the notebook | `jobs/` and `results/` the mailbox
+New verified facts go to `docs/VERIFIED.md` plus a dated line in `docs/LOG.md`. If you change `worker.py` or the protocol, update `docs/PROTOCOL.md` and this file; Joey only has to re-run the notebook cell. Commit messages end with `Co-Authored-By: Claude <noreply@anthropic.com>`. Joey: casual, short, phone-friendly replies; plain English (not a native English speaker).
