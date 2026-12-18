@@ -19,3 +19,4 @@ $ wget -q -O /content/blender_dl.tar.xz https://download.blender.org/release/Ble
 -rw-r--r-- 1 root root 377791068 Dec 15 08:50 /content/blender_dl.tar.xz
 
 $ tar -xf /content/blender_dl.tar.xz -C /content/blender_app && rm -f /content/blender_dl.tar.xz
+blender: /content/blender_app/blender-4.5.18-linux-x64/blender elapsed 39.8 s
