@@ -3,7 +3,10 @@
   "project": null,
   "started": "2026-12-18T13:28:08Z",
   "timeout_s": 1800,
-  "state": "running",
-  "exit_code": null,
-  "seconds": 11.7
+  "state": "ok",
+  "exit_code": 0,
+  "finished": "2026-12-18T13:32:32Z",
+  "seconds": 263.8,
+  "gpu": "Tesla T4, 15360, 580.82.07",
+  "large_files_left_on_colab": []
 }
