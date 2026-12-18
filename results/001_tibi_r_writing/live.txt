@@ -1,0 +1,10 @@
+$ head -2 /etc/os-release; python3 --version; df -h /content | tail -1; free -g | head -2; nproc
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.13.18
+overlay         113G   86M  113G   1% /
+               total        used        free      shared  buff/cache   available
+Mem:              12           1           8           0           3          11
+2
+
+$ apt-get update -qq && apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libegl1 libxext6 libxkbcommon-x11-0 xz-utils 2>&1 | tail -3
