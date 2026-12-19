@@ -27,3 +27,5 @@ control/STOP                create to make the worker exit;  control/cancel/<job
 Files over 25 MB are moved to `/content/outputs_big/<job>/` on Colab (not in git). A job runs once: submit a new job to re-run. After fetching what you need, `bridge.py gc --yes` squashes the branch history.
 ## Latency
 Local stand-in test: new job picked up in about 1-2 s; progress visible every 3-8 s. Real Colab numbers: measure on first run and note in VERIFIED.md.
+
+**Runtime choice (2026-12-19):** Colab also serves RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed". `tools/bridge.py submit/run --gpu|--cpu`; `status --need gpu|cpu` (exit 0 ok, 3 not alive, 4 alive but CPU-only while a GPU is needed). The worker reports runtime, RAM and CPUs in status/worker.json; a job marked `needs_gpu` waits on a CPU runtime while other jobs run. Switch: Runtime > Change runtime type, then run the cell again.

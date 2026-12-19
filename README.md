@@ -19,3 +19,5 @@ Claude's sandbox cannot reach Colab directly, so this repo is the mailbox: **cod
 | `jobs/`, `results/` | ARCHIVE of the experiments before 2026-12-18 (live ones are on the `gpu-mailbox` branch) |
 
 Safety: keep the repo private; fine-grained token (Contents read+write on this repo) stored only in Colab Secrets as `GITHUB_TOKEN`. Videos are made in the separate `shorts-studio` repo.
+
+**Runtime choice (2026-12-19):** Colab also serves RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed". `tools/bridge.py submit/run --gpu|--cpu`; `status --need gpu|cpu` (exit 0 ok, 3 not alive, 4 alive but CPU-only while a GPU is needed). The worker reports runtime, RAM and CPUs in status/worker.json; a job marked `needs_gpu` waits on a CPU runtime while other jobs run. Switch: Runtime > Change runtime type, then run the cell again.

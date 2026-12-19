@@ -60,3 +60,5 @@ Tesla T4 15 GB, torch 2.14 CUDA, Python 3.13, Ubuntu 24.04, ffmpeg, 2 CPUs, ~13 
 
 ## Keeping this repo useful
 New verified facts go to `docs/VERIFIED.md` plus a dated line in `docs/LOG.md`. If you change `worker.py` or the protocol, update `docs/PROTOCOL.md` and this file; Joey only has to re-run the notebook cell. Commit messages end with `Co-Authored-By: Claude <noreply@anthropic.com>`. Joey: casual, short, phone-friendly replies; plain English (not a native English speaker).
+
+**Runtime choice (2026-12-19):** Colab also serves RAM-heavy work without a GPU (the chat sandbox has only ~2 CPUs and 4-8 GB RAM). Claude asks Joey for "the GPU runtime" or "the CPU-only runtime, no GPU needed". `tools/bridge.py submit/run --gpu|--cpu`; `status --need gpu|cpu` (exit 0 ok, 3 not alive, 4 alive but CPU-only while a GPU is needed). The worker reports runtime, RAM and CPUs in status/worker.json; a job marked `needs_gpu` waits on a CPU runtime while other jobs run. Switch: Runtime > Change runtime type, then run the cell again.
